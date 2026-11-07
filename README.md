@@ -49,8 +49,13 @@ python3 -m unittest discover -s tests -p 'test_spotify_lyrics.py' -v
 node tests/test_spotify_lyrics.js
 node tests/test_media_selection.js
 ./tools/test-ui.sh
+./tools/test-soak.sh 360
 ```
 
 Qt UI checks use Qt 6 `qmltestrunner`, a hidden Xvfb display and `QT_QUICK_BACKEND=software`; no real timers, playback, CLI conversations or account credentials are needed. Source files live in `package/contents/ui` and `package/contents/code`.
+
+The command-callback suite stresses overlapping polling schedules, duplicate requests and callback reentry. Keep pending callbacks in `Map`: repeatedly adding/deleting properties on a long-lived JavaScript object reproduces a QV4 segfault on Qt 6.11.1 (including the 3-second settings poll), although the same code passes on Qt 6.11.2. Check compatibility on the older supported Qt as well as the development machine.
+
+The soak check also requires `plasmoidviewer` and `dbus-run-session`. It loads the complete staged applet with real polling on a hidden display and a separate session bus, configuration and cache. It verifies polling continues through the entire duration; it does not just compile the QML. Status helpers may read local CLI account information, but no conversations, playback or timer actions are started. The live Plasma panel is untouched.
 
 Do not commit personal preferences, account credentials, generated caches, chat histories or shared-library binaries. QMLTermWidget is a separate GPL-2.0 terminal plugin supplied by the distribution; its runtime resources retain their upstream notices. The bar is GPL-3.0. See [THIRD_PARTY.md](THIRD_PARTY.md).

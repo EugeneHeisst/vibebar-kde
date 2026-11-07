@@ -8,6 +8,7 @@ import org.kde.plasma.private.volume as Vol
 import org.kde.plasma.workspace.keyboardlayout as KeyboardLayouts
 import org.kde.taskmanager as TaskManager
 import org.kde.kirigami as Kirigami
+import "../code/CommandCallbacks.js" as CommandCallbacks
 
 PlasmoidItem {
     id: root
@@ -116,17 +117,15 @@ PlasmoidItem {
         id: sh
         engine: "executable"
         connectedSources: []
-        property var cbs: ({})
+        property var cbs: CommandCallbacks.create()
         onNewData: (source, data) => {
-            const cb = cbs[source];
-            delete cbs[source];
+            const cb = CommandCallbacks.take(cbs, source);
             disconnectSource(source);
             if (cb) cb(data["stdout"] || "", data["exit code"]);
         }
     }
     function run(cmd, cb) {
-        if (sh.cbs[cmd] !== undefined) return;   // already running
-        sh.cbs[cmd] = cb || null;
+        if (!CommandCallbacks.begin(sh.cbs, cmd, cb)) return; // already running
         sh.connectSource(cmd);
     }
 
