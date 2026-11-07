@@ -71,10 +71,9 @@ Rectangle {
                 }
                 Behavior on color { ColorAnimation { duration: 220 } }
 
-                Text {
+                IconText {
                     anchors.centerIn: parent
                     text: pill.ctl.g(chip.modelData.icon)
-                    font.family: pill.th.font
                     font.pixelSize: pill.th.px(15)
                     color: chip.selected ? pill.th.base : (chip.modelData.on ? pill.th.text : pill.th.subtext1)
                     Behavior on color { ColorAnimation { duration: 180 } }

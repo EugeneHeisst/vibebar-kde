@@ -643,10 +643,9 @@ PlasmoidItem {
                     visible: root.moduleEnabled("weather") && root.temp !== ""
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 7
-                    Text {
+                    IconText {
                         anchors.verticalCenter: parent.verticalCenter
                         text: root.weatherIcon(root.wcode)
-                        font.family: pal.font
                         font.pixelSize: pal.px(18)
                         color: centerPill.fgText
                         Behavior on color { ColorAnimation { duration: 220 } }
@@ -705,13 +704,12 @@ PlasmoidItem {
                     function onOpenPopupChanged() { if (root.openPopup !== "traymenu") trayCloseTimer.restart(); }
                 }
 
-                Text {
+                IconText {
                     id: chevron
                     anchors.right: parent.right
                     anchors.rightMargin: (trayPill.collapsedWidth - width) / 2
                     anchors.verticalCenter: parent.verticalCenter
                     text: root.g(0xF0141)
-                    font.family: pal.font
                     font.pixelSize: pal.px(16)
                     color: trayPill.attention && !trayPill.open ? pal.red : pal.subtext0
                     rotation: trayPill.open ? 180 : 0

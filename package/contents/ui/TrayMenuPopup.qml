@@ -160,10 +160,9 @@ Popup {
                             font.bold: !!row.node && row.node.children.length > 0
                             color: parent.fg
                         }
-                        Text {   // submenu chevron
+                        IconText {   // submenu chevron
                             visible: !!row.node && row.node.children.length > 0
                             text: row.node && pop.expanded[row.node.id] ? pop.g(0xF0140) : pop.g(0xF0142)
-                            font.family: pop.th.font
                             font.pixelSize: pop.th.px(14)
                             color: parent.fg
                         }

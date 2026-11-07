@@ -128,7 +128,7 @@ Popup {
         visible: value !== ""
         Layout.fillWidth: true
         spacing: 8
-        Text { text: ir.icon; font.family: pop.th.font; font.pixelSize: pop.th.px(13); color: pop.th.subtext0; Layout.preferredWidth: 18 }
+        IconText { text: ir.icon; font.pixelSize: pop.th.px(13); color: pop.th.subtext0; Layout.preferredWidth: 18 }
         Text { text: ir.label; font.family: pop.th.font; font.pixelSize: pop.th.px(11); color: pop.th.subtext0 }
         Text {
             Layout.fillWidth: true
@@ -274,10 +274,9 @@ Popup {
                     width: 44; height: 44
                     radius: Math.max(0, pop.th.radius - 2)
                     color: pop.th.mauve
-                    Text {
+                    IconText {
                         anchors.centerIn: parent
                         text: pop.hasProvider ? pop.providers[pop.tab].icon : ""
-                        font.family: pop.th.font
                         font.pixelSize: pop.th.px(22)
                         color: pop.th.base
                     }
@@ -451,10 +450,10 @@ Popup {
                     id: rfRow
                     anchors.centerIn: parent
                     spacing: 6
-                    Text {
+                    IconText {
                         id: rfIcon
                         text: pop.g(0xF0450)
-                        font.family: pop.th.font; font.pixelSize: pop.th.px(13)
+                        font.pixelSize: pop.th.px(13)
                         color: pop.th.subtext0
                         anchors.verticalCenter: parent.verticalCenter
                         RotationAnimation on rotation { running: pop.busy; from: 0; to: 360; duration: 900; loops: Animation.Infinite; onStopped: rfIcon.rotation = 0 }

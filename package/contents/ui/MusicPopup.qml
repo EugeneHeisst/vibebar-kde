@@ -162,10 +162,9 @@ Popup {
         readonly property color bgc: big || on ? pop.th.mauve : pop.th.surface1
         color: bMa.pressed ? Qt.darker(bgc, 1.28) : (bMa.containsMouse ? Qt.darker(bgc, 1.14) : bgc)
         Behavior on color { ColorAnimation { duration: 180 } }
-        Text {
+        IconText {
             anchors.centerIn: parent
             text: b.icon
-            font.family: pop.th.font
             font.pixelSize: pop.th.px(b.big ? 20 : 14)
             color: b.big || b.on ? pop.th.base : pop.th.subtext0
         }
@@ -230,11 +229,10 @@ Popup {
                         height: width
                         radius: width / 2
                         color: pop.th.mauve
-                        Text {
+                        IconText {
                             anchors.centerIn: parent
                             visible: labelArt.status !== Image.Ready
                             text: pop.g(0xF075A)
-                            font.family: pop.th.font
                             font.pixelSize: pop.th.px(26)
                             color: pop.th.base
                         }
@@ -449,7 +447,7 @@ Popup {
             visible: !!pop.player && !!pop.player.canControl
             Layout.fillWidth: true
             spacing: 10
-            Text { text: pop.g(0xF057E); font.family: pop.th.font; font.pixelSize: pop.th.px(14); color: pop.th.subtext0 }
+            IconText { text: pop.g(0xF057E); font.pixelSize: pop.th.px(14); color: pop.th.subtext0 }
             SSlider {
                 th: pop.th
                 Layout.fillWidth: true
@@ -490,7 +488,7 @@ Popup {
                     z: 1
                         anchors.verticalCenter: parent.verticalCenter
                     spacing: 8
-                    Text { text: pop.g(0xF036C); font.family: pop.th.font; font.pixelSize: pop.th.px(14); color: pop.th.mauve; anchors.verticalCenter: parent.verticalCenter }
+                    IconText { text: pop.g(0xF036C); font.pixelSize: pop.th.px(14); color: pop.th.mauve; anchors.verticalCenter: parent.verticalCenter }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         text: "Lyrics · " + (pop.lyricsSource === "lrclib" ? "LRCLIB" : "Spotify") + (pop.lyricsState === "ok" && !pop.lyricsSynced ? " · unsynced" : "")
@@ -639,10 +637,9 @@ Popup {
         opacity: spMa.containsMouse ? 1 : 0.45
         Behavior on opacity { NumberAnimation { duration: 160 } }
         Behavior on color { ColorAnimation { duration: 160 } }
-        Text {
+        IconText {
             anchors.centerIn: parent
             text: !pop.player || String(pop.player.identity).toLowerCase() === "spotify" ? pop.g(0xF1BC) : pop.g(0xF001)
-            font.family: pop.th.font
             font.pixelSize: pop.th.px(13)
             color: spMa.containsMouse ? pop.th.text : pop.th.subtext0
         }

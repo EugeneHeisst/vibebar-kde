@@ -80,10 +80,9 @@ PlasmaCore.Dialog {
                 opacity: desktopMa.containsMouse ? 1 : 0.65
                 Behavior on opacity { NumberAnimation { duration: 160 } }
                 Behavior on color { ColorAnimation { duration: 160 } }
-                Text {
+                IconText {
                     anchors.centerIn: parent
                     text: dlg.headerActionGlyph
-                    font.family: dlg.th.font
                     font.pixelSize: dlg.th.px(14)
                     color: desktopMa.containsMouse ? dlg.th.text : dlg.th.subtext0
                     Behavior on color { ColorAnimation { duration: 160 } }
@@ -113,12 +112,11 @@ PlasmaCore.Dialog {
                 opacity: dlg.pinned || pinMa.containsMouse ? 1 : 0.45
                 Behavior on opacity { NumberAnimation { duration: 160 } }
                 Behavior on color { ColorAnimation { duration: 160 } }
-                Text {
+                IconText {
                     anchors.centerIn: parent
                     text: String.fromCodePoint(dlg.pinned ? 0xF0403 : 0xF0931)   // pin / pin-outline
                     rotation: dlg.pinned ? 0 : 45
                     Behavior on rotation { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
-                    font.family: dlg.th.font
                     font.pixelSize: dlg.th.px(13)
                     color: dlg.pinned ? dlg.th.mauve : (pinMa.containsMouse ? dlg.th.text : dlg.th.subtext0)
                 }

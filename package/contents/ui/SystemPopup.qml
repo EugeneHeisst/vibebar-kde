@@ -82,7 +82,7 @@ Popup {
         spacing: 5
         RowLayout {
             Layout.fillWidth: true
-            Text { text: sr.icon; font.family: pop.th.font; font.pixelSize: pop.th.px(14); color: pop.th.mauve; Layout.preferredWidth: 20 }
+            IconText { text: sr.icon; font.pixelSize: pop.th.px(14); color: pop.th.mauve; Layout.preferredWidth: 20 }
             Text { text: sr.label; font.family: pop.th.font; font.pixelSize: pop.th.px(12); font.bold: true; color: pop.th.text; Layout.fillWidth: true }
             Text { text: sr.value; font.family: pop.th.font; font.pixelSize: pop.th.px(11); color: pop.th.subtext0 }
         }
@@ -118,7 +118,7 @@ Popup {
         Column {
             anchors.centerIn: parent
             spacing: 3
-            Text { anchors.horizontalCenter: parent.horizontalCenter; text: ab.icon; font.family: pop.th.font; font.pixelSize: pop.th.px(18); color: ab.armed ? pop.th.base : (ab.danger ? pop.th.red : pop.th.text) }
+            IconText { anchors.horizontalCenter: parent.horizontalCenter; text: ab.icon; font.pixelSize: pop.th.px(18); color: ab.armed ? pop.th.base : (ab.danger ? pop.th.red : pop.th.text) }
             Text { anchors.horizontalCenter: parent.horizontalCenter; text: ab.armed ? "Sure?" : ab.label; font.family: pop.th.font; font.pixelSize: pop.th.px(10); font.bold: true; color: ab.armed ? pop.th.base : pop.th.subtext0 }
         }
         MouseArea { id: abMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: ab.clicked() }
@@ -152,11 +152,10 @@ Popup {
                         source: pop.login ? "file:///var/lib/AccountsService/icons/" + pop.login : ""
                         fillMode: Image.PreserveAspectCrop
                     }
-                    Text {
+                    IconText {
                         visible: avatar.status !== Image.Ready
                         anchors.centerIn: parent
                         text: pop.g(0xF0004)
-                        font.family: pop.th.font
                         font.pixelSize: pop.th.px(24)
                         color: pop.th.base
                     }
@@ -173,7 +172,7 @@ Popup {
                     radius: 8
                     readonly property bool armed: pop.confirm === "logout"
                     color: armed ? pop.th.red : (loMa.containsMouse ? pop.th.surface2 : pop.th.surface1)
-                    Text { anchors.centerIn: parent; text: pop.g(0xF0343); font.family: pop.th.font; font.pixelSize: pop.th.px(16); color: parent.armed ? pop.th.base : pop.th.subtext0 }
+                    IconText { anchors.centerIn: parent; text: pop.g(0xF0343); font.pixelSize: pop.th.px(16); color: parent.armed ? pop.th.base : pop.th.subtext0 }
                     MouseArea {
                         id: loMa
                         anchors.fill: parent
@@ -226,11 +225,10 @@ Popup {
                     radius: Math.max(0, pop.th.radius - 2)
                     color: cur ? pop.th.mauve : (ppMa.containsMouse ? pop.th.surface2 : pop.th.surface1)
                     Behavior on color { ColorAnimation { duration: 180 } }
-                    Text {
+                    IconText {
                         anchors.centerIn: parent
                         text: (modelData === "performance" ? pop.g(0xF04C5) : modelData === "power-saver" ? pop.g(0xF032A) : pop.g(0xF05D1))
                               + " " + (modelData === "power-saver" ? "Saver" : modelData.charAt(0).toUpperCase() + modelData.slice(1))
-                        font.family: pop.th.font
                         font.pixelSize: pop.th.px(11)
                         font.bold: true
                         color: parent.cur ? pop.th.base : pop.th.subtext0

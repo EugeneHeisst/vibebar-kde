@@ -46,10 +46,9 @@ Rectangle {
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
-            Text {
+            IconText {
                 visible: card.icon !== ""
                 text: card.icon
-                font.family: card.th.font
                 font.pixelSize: card.th.px(18)
                 color: card.fg
                 Layout.preferredWidth: 20

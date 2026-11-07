@@ -83,7 +83,7 @@ Popup {
             id: chipRow
             anchors.centerIn: parent
             spacing: 6
-            Text { text: chip.icon; font.family: pop.th.font; font.pixelSize: pop.th.px(14); color: chip.on ? pop.th.base : pop.th.subtext0; anchors.verticalCenter: parent.verticalCenter }
+            IconText { text: chip.icon; font.pixelSize: pop.th.px(14); color: chip.on ? pop.th.base : pop.th.subtext0; anchors.verticalCenter: parent.verticalCenter }
             Text { text: chip.label; font.family: pop.th.font; font.pixelSize: pop.th.px(11); font.bold: true; color: chip.on ? pop.th.base : pop.th.subtext0; anchors.verticalCenter: parent.verticalCenter }
         }
         MouseArea { id: chipMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: chip.clicked() }

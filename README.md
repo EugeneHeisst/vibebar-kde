@@ -12,7 +12,7 @@ On Arch Linux, install these dependencies using your normal package manager:
 sudo pacman -S plasma-workspace plasma-nm plasma-pa bluedevil kirigami qt6-declarative python python-dbus python-gobject jq curl tmux qmltermwidget kclock
 ```
 
-Use an installed Nerd Font for the glyphs; the default is **Iosevka Nerd Font**. Install and log into your preferred music applications and AI CLIs separately.
+Install **Iosevka Nerd Font** for the icon glyphs. Icons keep this font independently of the text font selected in settings, so ordinary fonts such as Open Sans work for labels and titles. Install and log into your preferred music applications and AI CLIs separately.
 
 ```sh
 ./install.sh --reload

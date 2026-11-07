@@ -53,7 +53,7 @@ Popup {
                 Text {
                     anchors.centerIn: parent
                     text: pop.sink ? (pop.sink.muted ? pop.g(0xF0581) : pop.pct(pop.sink.volume) + "%") : "--"
-                    font.family: pop.th.font
+                    font.family: pop.sink && pop.sink.muted ? "Iosevka Nerd Font" : pop.th.font
                     font.pixelSize: pop.th.px(24)
                     font.bold: true
                     color: pop.th.text
@@ -86,9 +86,8 @@ Popup {
                     Layout.fillWidth: true
                     Layout.topMargin: 6
                     spacing: 10
-                    Text {
+                    IconText {
                         text: pop.sink ? pop.volIcon(pop.pct(pop.sink.volume), pop.sink.muted) : ""
-                        font.family: pop.th.font
                         font.pixelSize: pop.th.px(16)
                         color: pop.th.subtext0
                         MouseArea {
@@ -145,9 +144,8 @@ Popup {
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 10
-                        Text {
+                        IconText {
                             text: pop.volIcon(pop.pct(model.Volume), model.Muted)
-                            font.family: pop.th.font
                             font.pixelSize: pop.th.px(14)
                             color: pop.th.subtext0
                             MouseArea { anchors.fill: parent; anchors.margins: -4; onClicked: model.PulseObject.muted = !model.Muted }
@@ -184,9 +182,8 @@ Popup {
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 10
-                        Text {
+                        IconText {
                             text: model.Muted ? pop.g(0xF036D) : pop.g(0xF036C)
-                            font.family: pop.th.font
                             font.pixelSize: pop.th.px(14)
                             color: model.Default ? pop.th.base : pop.th.subtext0
                             MouseArea { anchors.fill: parent; anchors.margins: -4; onClicked: model.PulseObject.muted = !model.Muted }
@@ -240,9 +237,8 @@ Popup {
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 10
-                        Text {
+                        IconText {
                             text: pop.volIcon(pop.pct(model.Volume), model.Muted)
-                            font.family: pop.th.font
                             font.pixelSize: pop.th.px(14)
                             color: model.Muted ? Qt.darker(pop.th.subtext0, 1.35) : pop.th.subtext0
                             Behavior on color { ColorAnimation { duration: 180 } }

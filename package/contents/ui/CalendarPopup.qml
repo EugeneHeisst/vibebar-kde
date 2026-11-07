@@ -74,7 +74,7 @@ Popup {
                     id: wRow
                     anchors.centerIn: parent
                     spacing: 8
-                    Text { text: pop.weatherIcon; font.family: pop.th.font; font.pixelSize: pop.th.px(28); color: pop.th.text; anchors.verticalCenter: parent.verticalCenter }
+                    IconText { text: pop.weatherIcon; font.pixelSize: pop.th.px(28); color: pop.th.text; anchors.verticalCenter: parent.verticalCenter }
                     Column {
                         anchors.verticalCenter: parent.verticalCenter
                         Text { text: pop.weatherTemp; font.family: pop.th.font; font.pixelSize: pop.th.px(15); font.bold: true; color: pop.th.text }
@@ -115,7 +115,7 @@ Popup {
                             required property var modelData
                             width: 28; height: 28; radius: 7
                             color: navMa.containsMouse ? pop.th.surface2 : pop.th.surface1
-                            Text { anchors.centerIn: parent; text: modelData[0]; font.family: pop.th.font; font.pixelSize: pop.th.px(14); color: pop.th.subtext0 }
+                            IconText { anchors.centerIn: parent; text: modelData[0]; font.pixelSize: pop.th.px(14); color: pop.th.subtext0 }
                             MouseArea { id: navMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: pop.shiftMonth(modelData[1]) }
                         }
                     }

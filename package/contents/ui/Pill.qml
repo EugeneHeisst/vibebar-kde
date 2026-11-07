@@ -41,16 +41,17 @@ Rectangle {
         anchors.centerIn: parent
         spacing: 7
 
-        Text {
+        IconText {
+            objectName: "pill-icon"
             visible: pill.icon !== ""
             anchors.verticalCenter: parent.verticalCenter
             text: pill.icon
-            font.family: pill.th.font
             font.pixelSize: pill.th.px(15)
             color: pill.fg
             Behavior on color { ColorAnimation { duration: 180 } }
         }
         Text {
+            objectName: "pill-label"
             visible: pill.text !== ""
             anchors.verticalCenter: parent.verticalCenter
             width: Math.min(implicitWidth, pill.maxTextWidth)
