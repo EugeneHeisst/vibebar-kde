@@ -61,7 +61,9 @@ PlasmoidItem {
         pal.font = a.font; pal.radius = a.radius; pal.barBg = a.background; pal.mauve = a.accent; timeFormat = a.timeFormat;
     }
     function acceptPreferences(value) {
+        const oldProviders = JSON.stringify(aiProviders);
         preferences = value; applyAppearance(); pickPlayer();
+        if (oldProviders !== JSON.stringify(aiProviders)) refreshAi();
     }
     function loadPreferences() {
         if (preferencesBusy) return;
@@ -485,12 +487,14 @@ PlasmoidItem {
     readonly property string aiPy: decodeURIComponent(Qt.resolvedUrl("../code/aistatus.py").toString().replace("file://", ""))
     property var ai: ({})
     property bool aiBusy: false
+    property bool aiRefreshPending: false
     function refreshAi() {
-        if (aiBusy) return;
-        aiBusy = true;
+        if (aiBusy) { aiRefreshPending = true; return; }
+        aiBusy = true; aiRefreshPending = false;
         run("python3 '" + aiPy + "' 2>/dev/null", out => {
             aiBusy = false;
             try { const r = JSON.parse(out); if (r && r.at) ai = r; } catch (e) {}
+            if (aiRefreshPending) Qt.callLater(root.refreshAi);
         });
     }
     Timer { interval: 300000; running: true; repeat: true; triggeredOnStart: true; onTriggered: root.refreshAi() }
