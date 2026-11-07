@@ -1,0 +1,54 @@
+# Vibebar KDE
+
+A customizable top bar for **KDE Plasma 6 on Wayland**, based on the Serpantinum bar. The legacy applet ID `org.serpantinum.bar` is retained so existing panels are upgraded in place.
+
+Music, workspaces, weather, audio, network/Bluetooth, an animated tray, timers/alarms, embedded AI CLI terminals and system monitoring share the same popup style. A popup's pin keeps it open.
+
+## Install
+
+On Arch Linux, install these dependencies using your normal package manager:
+
+```sh
+sudo pacman -S plasma-workspace plasma-nm plasma-pa bluedevil kirigami qt6-declarative python python-dbus python-gobject jq curl tmux qmltermwidget kclock
+```
+
+Use an installed Nerd Font for the glyphs; the default is **Iosevka Nerd Font**. Install and log into your preferred music applications and AI CLIs separately.
+
+```sh
+./install.sh --reload
+```
+
+This upgrades or installs the applet and adds a top panel only on screens without this applet. The panel reload preserves applications started from Plasma. `./install.sh --remove` removes the panels and applet; personal preferences remain. `VIBEBAR_QMLTERM_DIR=/path/to/QMLTermWidget` selects a user-local terminal module. With no terminal module or tmux, the rest of the bar is usable but embedded AI terminals require those optional dependencies.
+
+Spotify lyrics require Spotify Desktop and Spicetify. Once both are configured:
+
+```sh
+./install.sh --spotify-lyrics --reload
+```
+
+The extension uses the current Spotify session inside Spotify; no login tokens are exported. It loads on the next Spotify start. This option does not restart playback.
+
+## Customize
+
+Open the **system monitor at the right end → gear button**.
+
+- **Appearance:** font, text size, corner radius, background/accent colours, clock format and module visibility.
+- **Music:** add/remove or enable/disable MPRIS players. Presets include Spotify, VLC, Elisa and Volna. A custom player needs its MPRIS desktop identifier and optionally a launch command. Only enabled players appear in the music module. Spotify is the sole default player.
+- **AI CLI:** add/remove or enable/disable Codex, Claude, OpenCode, Gemini CLI or a custom executable with arguments. Commands run as the local user inside a persistent tmux terminal. They do not run just because they are added. Authentication remains with each CLI. Quota reporting is provided for Codex/Claude; other CLIs have no inferred cloud quota.
+
+Click **Apply** to save. Changes apply across the user's screens without a shell restart. Preferences are stored in `$XDG_CONFIG_HOME/vibebar-kde/settings.json` (normally `~/.config/vibebar-kde/settings.json`). Settings are local to each computer and are not part of this repository.
+
+Removing a CLI from the menu does not terminate a running agent. Its tmux session is preserved. These sessions can be inspected with `tmux -L serpantinum-ai list-sessions`. Existing Serpantinum colours/location are read when available; the bar also works without the original Serpantinum checkout.
+
+## Development and validation
+
+```sh
+python3 -m unittest discover -s tests -p 'test_barsettings.py' -v
+python3 -m unittest discover -s tests -p 'test_timerstatus.py' -v
+python3 -m unittest discover -s tests -p 'test_spotify_lyrics.py' -v
+node tests/test_spotify_lyrics.js
+```
+
+Qt UI checks use Qt 6 `qmltestrunner`, a hidden Xvfb display and `QT_QUICK_BACKEND=software`; no real timers, playback, CLI conversations or account credentials are needed. Source files live in `package/contents/ui` and `package/contents/code`.
+
+Do not commit personal preferences, account credentials, generated caches, chat histories or shared-library binaries. QMLTermWidget is a separate GPL-2.0 terminal plugin supplied by the distribution; its runtime resources retain their upstream notices. The bar is GPL-3.0. See [THIRD_PARTY.md](THIRD_PARTY.md).

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.so
+*.o
+*.log
+.env
+.env.*
+*.pem
+*.key
+.cache/
+build/
+.DS_Store

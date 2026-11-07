@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "eugheist@gmail.com",
+                "Name": "eugheist"
+            }
+        ],
+        "Category": "Windows and Tasks",
+        "Description": "Customizable Plasma bar with music, AI CLI, tray and system controls",
+        "Icon": "preferences-desktop-theme",
+        "Id": "org.serpantinum.bar",
+        "License": "GPL-3.0",
+        "Name": "Vibebar KDE",
+        "Version": "2.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

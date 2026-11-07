@@ -1,0 +1,14 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const source=fs.readFileSync(path.join(__dirname,'../package/contents/ui/main.qml'),'utf8');
+const code=['pickPlayer','playerConfig'].map(n=>source.match(new RegExp('    function '+n+'\\([^]*?\\n    }'))[0]).join('\n');
+let rows=[];const ctx={autoPlayer:null,selectedPlayerId:'',playerctldPid:999,musicPlayers:[{id:'spotify',label:'Spotify',match:'spotify',enabled:true}],Mpris:{PlaybackStatus:{Playing:2}},playerInst:{get count(){return rows.length;},objectAt(i){return rows[i];}}};
+vm.createContext(ctx);vm.runInContext(code,ctx);
+const spotify={identity:'Spotify',desktopEntry:'spotify',instancePid:20},vlc={identity:'VLC media player',desktopEntry:'vlc',instancePid:21},browser={identity:'Chromium',instancePid:22},proxy={identity:'Spotify',desktopEntry:'spotify',instancePid:999};
+const row=(c,index,status=2,track='Song')=>({c,index,status,track});
+rows=[row(browser,0),row(browser,1),row(vlc,2),row(proxy,3),row(spotify,4,1)];ctx.pickPlayer();assert.strictEqual(ctx.autoPlayer,spotify);
+ctx.musicPlayers.push({id:'vlc',match:'vlc',enabled:true});ctx.pickPlayer();assert.strictEqual(ctx.autoPlayer,vlc);
+ctx.selectedPlayerId='spotify';ctx.pickPlayer();assert.strictEqual(ctx.autoPlayer,spotify);
+ctx.musicPlayers=[{id:'vlc',match:'vlc',enabled:true}];ctx.pickPlayer();assert.strictEqual(ctx.autoPlayer,vlc);
+ctx.musicPlayers=[];ctx.pickPlayer();assert.strictEqual(ctx.autoPlayer,null);
+rows=[];ctx.pickPlayer();assert.strictEqual(ctx.autoPlayer,null);
+console.log('Configurable MPRIS selection passed: default Spotify, enable/add/remove, manual preference, proxy exclusion, no players.');
