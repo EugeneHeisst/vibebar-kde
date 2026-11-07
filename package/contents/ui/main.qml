@@ -53,6 +53,7 @@ PlasmoidItem {
     property string preferencesJson: ""
     property bool preferencesBusy: false
     property string preferencesError: ""
+    signal preferencesSaved()
     readonly property string preferencesPy: decodeURIComponent(Qt.resolvedUrl("../code/barsettings.py").toString().replace("file://", ""))
     readonly property var musicPlayers: preferences.players.filter(p => p.enabled)
     readonly property var aiProviders: preferences.aiProviders.filter(p => p.enabled)
@@ -79,11 +80,12 @@ PlasmoidItem {
         run("python3 " + shq(preferencesPy) + " set " + shq(JSON.stringify(value)), (out, code) => {
             preferencesBusy = false;
             try { const r = JSON.parse(out); if (code || r.error) { preferencesError = r.error || "Не удалось сохранить"; return; }
-                preferencesJson = out; acceptPreferences(r); popupClosed("settings");
+                preferencesJson = out; acceptPreferences(r); preferencesSaved();
             } catch(e) { preferencesError = "Не удалось сохранить настройки"; }
         });
     }
-    function openBarSettings() { popupClosed("system"); openPopup = "settings"; }
+    function openBarSettings() { popupClosed("system"); settingsWindow.open(); }
+    SettingsWindow { id: settingsWindow; ctl: root; th: pal }
     function launchMusic(id) {
         run("python3 " + shq(preferencesPy) + " launch-player " + shq(id));
     }
@@ -882,7 +884,6 @@ PlasmoidItem {
         }
 
         // --------------------------------------------------------- popouts
-        SettingsPopup { ctl: root; th: pal; visualParent: sysPill }
         MusicPopup { ctl: root; th: pal; visualParent: mediaPill; player: root.player }
         CalendarPopup {
             ctl: root; th: pal; visualParent: centerPill

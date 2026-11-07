@@ -36,7 +36,9 @@ Open the **system monitor at the right end → gear button**.
 - **Music:** add/remove or enable/disable MPRIS players. Presets include Spotify, VLC, Elisa and Volna. A custom player needs its MPRIS desktop identifier and optionally a launch command. Only enabled players appear in the music module. Spotify is the sole default player.
 - **AI CLI:** add/remove or enable/disable Codex, Claude, OpenCode, Gemini CLI or a custom executable with arguments. Commands run as the local user inside a persistent tmux terminal. They do not run just because they are added. Authentication remains with each CLI. Quota reporting is provided for Codex/Claude; other CLIs have no inferred cloud quota.
 
-Click **Apply** to save. Changes apply across the user's screens without a shell restart. Preferences are stored in `$XDG_CONFIG_HOME/vibebar-kde/settings.json` (normally `~/.config/vibebar-kde/settings.json`). Settings are local to each computer and are not part of this repository.
+The gear opens a separate, resizable settings window with standard window controls. It stays open when switching to other windows or bar modules. Clicking the gear again raises the existing window and preserves unsaved changes; it also restores a minimized window. Closing the window or clicking **Cancel** discards unsaved changes.
+
+Click **Apply** to save and close the window. Changes apply across the user's screens without a shell restart. Preferences are stored in `$XDG_CONFIG_HOME/vibebar-kde/settings.json` (normally `~/.config/vibebar-kde/settings.json`). Settings are local to each computer and are not part of this repository.
 
 Removing a CLI from the menu does not terminate a running agent. Its tmux session is preserved. These sessions can be inspected with `tmux -L serpantinum-ai list-sessions`. Existing Serpantinum colours/location are read when available; the bar also works without the original Serpantinum checkout.
 

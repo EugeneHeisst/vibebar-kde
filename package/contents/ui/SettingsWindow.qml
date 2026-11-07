@@ -1,12 +1,33 @@
 import QtQuick
+import QtQuick.Window
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
 
-Popup {
+Window {
     id: pop
-    name: "settings"
-    contentWidth: 620
-    keepOpen: musicPreset.popup.visible || aiPreset.popup.visible
+    property var ctl
+    property var th
+    readonly property alias mainItem: layoutRoot
+    title: "Настройки Vibebar KDE"
+    width: 680
+    height: 740
+    minimumWidth: 600
+    minimumHeight: 480
+    color: th.barBg
+    flags: Qt.Window
+    modality: Qt.NonModal
+    transientParent: null
+    function open() {
+        if (visibility === Window.Minimized) showNormal();
+        else show();
+        raise();
+        requestActivate();
+    }
+    Connections {
+        target: pop.ctl
+        function onPreferencesSaved() { pop.close(); }
+    }
+    Shortcut { sequence: "Escape"; enabled: pop.visible; onActivated: pop.close() }
     property var draft: ({appearance:{}, modules:{}, players:[], aiProviders:[]})
     property int page: 0
     property var playerPresets: [
@@ -61,8 +82,9 @@ Popup {
         popup.popupType: Controls.Popup.Item
     }
     ColumnLayout {
-        width: parent.width
-        height: 660
+        id: layoutRoot
+        anchors.fill: parent
+        anchors.margins: 20
         spacing: 12
         Label { text: "Настройки Vibebar KDE"; font.bold: true; font.pixelSize: pop.th.px(17) }
         STabs { th: pop.th; Layout.fillWidth: true; model:["Оформление", "Музыка", "AI CLI"]; current: pop.page; onCurrentChanged: pop.page=current }
@@ -156,7 +178,7 @@ Popup {
         RowLayout {
             Layout.fillWidth:true
             Label { text:"Изменения сохраняются для всех панелей."; color:pop.th.subtext0; Layout.fillWidth:true }
-            Button { text:"Отмена"; onClicked:pop.ctl.popupClosed("settings") }
+            Button { objectName:"settings-cancel"; text:"Отмена"; onClicked:pop.close() }
             Button { objectName:"settings-save"; text:pop.ctl.preferencesBusy ? "Сохранение…" : "Применить"; enabled:!pop.ctl.preferencesBusy; onClicked:pop.ctl.savePreferences(pop.draft) }
         }
     }
