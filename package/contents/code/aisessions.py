@@ -18,6 +18,11 @@ def provider_executable(provider):
     configured = barsettings.provider(provider)
     command = shlex.split(configured['command']) if configured else [provider]
     executable = shutil.which(os.path.expanduser(command[0]))
+    if not executable:
+        for directory in ('.local/bin', '.npm-global/bin', '.opencode/bin', '.cargo/bin'):
+            candidate = Path.home()/directory/command[0]
+            if candidate.is_file() and os.access(candidate, os.X_OK):
+                executable = str(candidate); break
     if not executable and provider == 'opencode':
         candidate = Path.home() / '.opencode/bin/opencode'
         if candidate.is_file() and os.access(candidate, os.X_OK):
@@ -85,13 +90,14 @@ def native_chat(provider):
     env.pop('TMUX', None)
     env.pop('CLAUDECODE', None)
     env['TERM'] = 'xterm-256color'
+    env['PATH'] = ':'.join(str(Path.home()/p) for p in ('.local/bin','.npm-global/bin','.opencode/bin','.cargo/bin')) + ':' + env.get('PATH','/usr/bin')
     tmux = [shutil.which('tmux') or str(Path.home()/'.local/bin/tmux'), '-L', 'serpantinum-ai']
     with (root / 'native-server.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         # Put the server in its own user service: Plasma's KillMode=control-group
         # otherwise kills tmux and every embedded CLI on a shell restart.
         if subprocess.run(['systemctl', '--user', 'is-active', '--quiet', 'serpantinum-ai-tmux.service']).returncode:
-            subprocess.run(['systemd-run', '--user', '--unit=serpantinum-ai-tmux', '--collect',
+            subprocess.run(['systemd-run', '--user', '--unit=serpantinum-ai-tmux', '--collect', '--setenv=PATH='+env['PATH'],
                             '--', tmux[0], '-L', 'serpantinum-ai', '-D'], env=env, check=True,
                            stdout=subprocess.DEVNULL)
             for _ in range(100):
@@ -101,6 +107,7 @@ def native_chat(provider):
                 time.sleep(0.02)
             else:
                 raise ValueError('Не удалось запустить службу терминала. Откройте чат повторно.')
+        subprocess.run(tmux + ['set-environment', '-g', 'PATH', env['PATH']], env=env, check=True)
         running = subprocess.run(tmux + ['has-session', '-t', provider], env=env,
                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
         if not running:

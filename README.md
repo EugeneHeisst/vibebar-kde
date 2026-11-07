@@ -47,6 +47,8 @@ python3 -m unittest discover -s tests -p 'test_barsettings.py' -v
 python3 -m unittest discover -s tests -p 'test_timerstatus.py' -v
 python3 -m unittest discover -s tests -p 'test_spotify_lyrics.py' -v
 node tests/test_spotify_lyrics.js
+node tests/test_media_selection.js
+./tools/test-ui.sh
 ```
 
 Qt UI checks use Qt 6 `qmltestrunner`, a hidden Xvfb display and `QT_QUICK_BACKEND=software`; no real timers, playback, CLI conversations or account credentials are needed. Source files live in `package/contents/ui` and `package/contents/code`.

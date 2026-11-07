@@ -74,13 +74,19 @@ def tail_lines(path, n=400):
 
 
 # ------------------------------------------------------------------ claude
+def cli_version(provider):
+    from aisessions import provider_executable
+    executable=provider_executable(provider)
+    return version([executable,'--version']) if executable else ''
+
+
 def claude():
     acc = (rjson(f"{HOME}/.claude.json", {}) or {}).get("oauthAccount") or {}
     cred = (rjson(f"{HOME}/.claude/.credentials.json", {}) or {}).get("claudeAiOauth") or {}
     settings = rjson(f"{HOME}/.claude/settings.json", {}) or {}
     out = {
         "installed": os.path.exists(f"{HOME}/.claude"),
-        "version": version([f"{HOME}/.local/bin/claude", "--version"]),
+        "version": cli_version("claude"),
         "email": acc.get("emailAddress", ""),
         "org": acc.get("organizationName", ""),
         "plan": cred.get("subscriptionType") or (acc.get("organizationType") or "").replace("claude_", ""),
@@ -141,7 +147,7 @@ def codex():
     idc = jwt_claims(toks.get("id_token", ""))
     out = {
         "installed": os.path.exists(f"{HOME}/.codex"),
-        "version": version([f"{HOME}/.npm-global/bin/codex", "--version"]),
+        "version": cli_version("codex"),
         "email": idc.get("email", ""),
         "plan": (idc.get("https://api.openai.com/auth") or {}).get("chatgpt_plan_type", ""),
         "authMode": auth.get("auth_mode", ""),
@@ -206,7 +212,7 @@ def main():
         name = provider['key']
         fn = adapters.get(name)
         if fn is None:
-            res[name] = {"installed":bool(__import__('shutil').which(__import__('shlex').split(provider['command'])[0])),"limits":[]}
+            res[name] = {"installed":bool(__import__('aisessions').provider_executable(name)),"limits":[]}
             continue
         try:
             r = fn()

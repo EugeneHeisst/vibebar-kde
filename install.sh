@@ -21,6 +21,9 @@ fi
 # The optional native terminal is loaded locally; this works without modifying
 # Plasma's global import paths or installing anything as root.
 TERM_MODULE="${VIBEBAR_QMLTERM_DIR:-/usr/lib/qt6/qml/QMLTermWidget}"
+if [[ ! -f "$TERM_MODULE/libqmltermwidget.so" && -f "$HOME/.local/share/vibebar-kde/deps/usr/lib/qt6/qml/QMLTermWidget/libqmltermwidget.so" ]]; then
+    TERM_MODULE="$HOME/.local/share/vibebar-kde/deps/usr/lib/qt6/qml/QMLTermWidget"
+fi
 if [[ -f "$TERM_MODULE/libqmltermwidget.so" ]]; then
     cp -a "$TERM_MODULE/." "$DEST/contents/nativeqml/QMLTermWidget/"
     cp -a package/contents/nativeqml/QMLTermWidget/. "$DEST/contents/nativeqml/QMLTermWidget/"
