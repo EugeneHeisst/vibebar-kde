@@ -55,6 +55,19 @@ Item {
   function test_customize_save_and_reopen(){
    popup.open();
    tryCompare(popup,"visible",true);wait(300);
+   const fontSelector=field("settings-font");
+   verify(!fontSelector.editable);verify(fontSelector.count>1);
+   compare(fontSelector.model.length,Qt.fontFamilies().length);
+   mouseClick(fontSelector,fontSelector.width/2,fontSelector.height/2);tryCompare(fontSelector.popup,"opened",true);
+   const fontIndex=Math.max(0,fontSelector.find("Noto Sans"));
+   fontSelector.popup.contentItem.positionViewAtIndex(fontIndex,ListView.Center);wait(100);
+   const fontChoice=fontSelector.popup.contentItem.itemAtIndex(fontIndex);verify(fontChoice!==null);
+   const selectedFont=fontChoice.text;
+   compare(selectedFont,fontSelector.textAt(fontIndex));
+   mouseClick(fontChoice,fontChoice.width/2,fontChoice.height/2);
+   tryCompare(fontSelector.popup,"opened",false);
+   compare(popup.draft.appearance.font,selectedFont);
+   compare(field("settings-font-preview").font.family,selectedFont);
    field("settings-accent").text="#812348";field("settings-accent").textEdited();
    compare(popup.draft.appearance.accent,"#812348");
    popup.page=1;wait(100);field("settings-player-name").text="VLC";field("settings-player-match").text="vlc";
@@ -68,8 +81,10 @@ Item {
    const addAI=field("settings-add-ai");mouseClick(addAI,addAI.width/2,addAI.height/2);compare(popup.draft.aiProviders.length,3);wait(150);
    compare(popup.draft.aiProviders[2].command,"python3 -i");
    const save=field("settings-save");mouseClick(save,save.width/2,save.height/2);compare(ctl.saved.players.length,1);compare(ctl.saved.aiProviders.length,3);compare(ctl.saved.appearance.accent,"#812348");
+   compare(ctl.saved.appearance.font,selectedFont);
    tryCompare(popup,"visible",false);
    popup.open();tryCompare(popup,"visible",true);compare(popup.draft.players[0].label,"VLC");
+   compare(field("settings-font").currentText,selectedFont);
    ctl.preferences={appearance:ctl.preferences.appearance,modules:ctl.preferences.modules,players:[],aiProviders:[]};
    tryCompare(aiPopup,"providers",[]);
    verify(popup.mainItem.height<800);

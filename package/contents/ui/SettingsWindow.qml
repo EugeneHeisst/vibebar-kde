@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Window
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
+import QtQuick.Templates as Templates
 
 Window {
     id: pop
@@ -30,6 +31,7 @@ Window {
     Shortcut { sequence: "Escape"; enabled: pop.visible; onActivated: pop.close() }
     property var draft: ({appearance:{}, modules:{}, players:[], aiProviders:[]})
     property int page: 0
+    readonly property var fontFamilies: visible ? Qt.fontFamilies().slice().sort((a,b) => a.localeCompare(b)) : []
     property var playerPresets: [
         {label:"Spotify", match:"spotify", command:"spotify"},
         {label:"VLC", match:"vlc", command:"vlc"},
@@ -103,7 +105,71 @@ Window {
                     GridLayout {
                         columns: 2; Layout.fillWidth:true; columnSpacing:12; rowSpacing:8
                         Label { text:"Шрифт" }
-                        Field { objectName:"settings-font"; text:pop.draft.appearance.font||""; onTextEdited:pop.edit("appearance","font",text) }
+                        Templates.ComboBox {
+                            id: fontPicker
+                            objectName: "settings-font"
+                            Layout.fillWidth: true
+                            implicitWidth: 240
+                            implicitHeight: Math.max(34, contentItem.implicitHeight + topPadding + bottomPadding)
+                            leftPadding: 10; rightPadding: 28; topPadding: 6; bottomPadding: 6
+                            model: pop.visible ? pop.fontFamilies : []
+                            currentIndex: model.indexOf(pop.draft.appearance.font || "")
+                            displayText: currentIndex >= 0 ? currentText : (pop.draft.appearance.font || "Выберите шрифт")
+                            onActivated: index => pop.edit("appearance", "font", pop.fontFamilies[index])
+                            background: Rectangle { color: pop.th.surface1; radius: 6; border.color: pop.th.surface2 }
+                            indicator: Text {
+                                text: "▾"; color: pop.th.text; font.pixelSize: 14
+                                x: fontPicker.width - width - 10
+                                y: (fontPicker.height - height) / 2
+                            }
+                            contentItem: TextInput {
+                                text: fontPicker.displayText
+                                readOnly: true; enabled: false; cursorVisible: false; clip: true
+                                color: pop.th.text
+                                font.family: pop.draft.appearance.font || pop.th.font
+                                font.pixelSize: pop.th.px(11)
+                                verticalAlignment: Text.AlignVCenter
+                            }
+                            delegate: Controls.ItemDelegate {
+                                required property string modelData
+                                required property int index
+                                width: fontPicker.width - 8
+                                text: modelData
+                                font.family: modelData
+                                font.pixelSize: pop.th.px(11)
+                                highlighted: fontPicker.highlightedIndex === index
+                                contentItem: Text {
+                                    text: parent.text; font: parent.font; color: pop.th.text
+                                    elide: Text.ElideRight; verticalAlignment: Text.AlignVCenter
+                                }
+                                background: Rectangle {
+                                    color: parent.highlighted ? pop.th.surface2 : pop.th.surface1
+                                }
+                            }
+                            popup: Controls.Popup {
+                                y: fontPicker.height
+                                width: fontPicker.width
+                                padding: 4
+                                implicitHeight: Math.min(320, contentItem.implicitHeight + topPadding + bottomPadding)
+                                popupType: Controls.Popup.Item
+                                contentItem: ListView {
+                                    clip: true
+                                    implicitHeight: contentHeight
+                                    model: fontPicker.popup.visible ? fontPicker.delegateModel : null
+                                    currentIndex: fontPicker.highlightedIndex
+                                    Controls.ScrollBar.vertical: Controls.ScrollBar { }
+                                }
+                                background: Rectangle { color: pop.th.surface1; radius: 6; border.color: pop.th.surface2 }
+                            }
+                        }
+                        Label {
+                            objectName: "settings-font-preview"
+                            Layout.columnSpan: 2; Layout.fillWidth: true
+                            text: "Пример: Музыка · Vibebar KDE · 12:34 · 0123456789"
+                            font.family: pop.draft.appearance.font || pop.th.font
+                            font.pixelSize: 20
+                            wrapMode: Text.NoWrap; elide: Text.ElideRight
+                        }
                         Label { text:"Размер текста" }
                         Controls.SpinBox { objectName:"settings-scale"; from:75; to:150; stepSize:5; value:Math.round((pop.draft.appearance.scale||1)*100); onValueModified:pop.edit("appearance","scale",value/100) }
                         Label { text:"Скругление" }

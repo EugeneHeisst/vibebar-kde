@@ -13,7 +13,7 @@
         "Id": "org.serpantinum.bar",
         "License": "GPL-3.0",
         "Name": "Vibebar KDE",
-        "Version": "2.0.2"
+        "Version": "2.0.3"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
 }
