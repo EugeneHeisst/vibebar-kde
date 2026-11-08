@@ -1,6 +1,8 @@
 import QtQuick
+import QtQuick.Window
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
+import QtQuick.Templates as Templates
 
 // Native coding agents and their available status information.
 // Data: root.ai (code/aistatus.py); providers are selected from the dropdown.
@@ -21,6 +23,12 @@ Popup {
         ctl.popupClosed(name);
     }
     contentWidth: 660
+    // Leave room below the bar, including the popup's frame and pinned header.
+    readonly property real anchorBottomY: visible && visualParent
+        ? visualParent.mapToGlobal(0, visualParent.height).y : Screen.virtualY + 40
+    readonly property real maximumContentHeight: Math.max(100,
+        Screen.virtualY + (Screen.desktopAvailableHeight || Screen.height || 720) - anchorBottomY
+        - 32 - contentTopInset - 12 - 24)
     keepOpen: chatMode
     readonly property bool chatMode: modeTabs.current === 0
     // Add provider entries here; the selector and session loaders share this registry.
@@ -140,13 +148,22 @@ Popup {
         }
     }
 
-    ColumnLayout {
+    Controls.ScrollView {
+        id: contentScroll
+        objectName: "ai-popup-scroll"
         width: parent.width
-        height: Math.max(636, implicitHeight)
+        height: Math.min(aiContent.implicitHeight, pop.maximumContentHeight)
+        contentWidth: availableWidth
+        clip: true
+
+    ColumnLayout {
+        id: aiContent
+        width: contentScroll.availableWidth
         spacing: 12
 
-        Controls.ComboBox {
+        Templates.ComboBox {
             id: providerSelector
+            objectName: "ai-provider-selector"
             Layout.fillWidth: true
             Layout.preferredHeight: 36
             model: ["Не выбрано"].concat(pop.providers.map(p => p.label))
@@ -198,9 +215,10 @@ Popup {
                 width: providerSelector.width
                 padding: 4
                 implicitHeight: contentItem.implicitHeight + 8
+                popupType: Controls.Popup.Item
                 contentItem: ListView {
                     implicitHeight: contentHeight
-                    model: providerSelector.delegateModel
+                    model: providerSelector.popup.visible ? providerSelector.delegateModel : null
                     currentIndex: providerSelector.highlightedIndex
                     clip: true
                 }
@@ -212,14 +230,22 @@ Popup {
             }
         }
 
-        Item {
+        Text {
             visible: !pop.hasProvider
             Layout.fillWidth: true
-            Layout.fillHeight: true
+            Layout.preferredHeight: 120
+            text: "Выберите CLI в списке выше, чтобы открыть чат или посмотреть статус."
+            color: pop.th.subtext0
+            font.family: pop.th.font
+            font.pixelSize: pop.th.px(12)
+            wrapMode: Text.Wrap
+            verticalAlignment: Text.AlignVCenter
+            horizontalAlignment: Text.AlignHCenter
         }
 
         STabs {
             id: modeTabs
+            objectName: "ai-mode-tabs"
             visible: pop.hasProvider
             th: pop.th
             Layout.fillWidth: true
@@ -231,9 +257,11 @@ Popup {
             model: pop.providers.length
             delegate: Loader {
                 id: nativeLoader
+                objectName: "ai-chat-loader-" + index
                 required property int index
                 Layout.fillWidth: true
-                Layout.preferredHeight: visible ? 540 : 0
+                Layout.preferredHeight: visible ? Math.min(540, Math.max(0,
+                    pop.maximumContentHeight - providerSelector.height - modeTabs.height - 24)) : 0
                 visible: pop.chatMode && pop.tab === index
                 active: !!pop.nativeStarted[index]
                 source: "AttachedAgent.qml"
@@ -464,5 +492,6 @@ Popup {
             }
         }
         }
+    }
     }
 }

@@ -15,7 +15,7 @@ PRESETS = [
     dict(key='claude', label='Claude', command='claude', desktopEntry='', desktopCommand='', enabled=True),
     dict(key='gemini', label='Gemini CLI', command='gemini', desktopEntry='', desktopCommand='', enabled=True),
 ]
-DEFAULT = dict(version=1, appearance=dict(font='Iosevka Nerd Font', scale=1.0, radius=10, background='#1e1f25', accent='#aaaaac', timeFormat='HH:mm:ss'),
+DEFAULT = dict(version=1, appearance=dict(font='Iosevka Nerd Font', scale=1.0, radius=10, background='#1e1f25', accent='#aaaaac', timeFormat='HH:mm:ss', centerGap=12),
                modules={k:True for k in ('music','ai','timer','weather','tray','workspaces')},
                players=[dict(id='spotify',label='Spotify',match='spotify',command='spotify',enabled=True)], aiProviders=PRESETS[:2])
 
@@ -28,7 +28,7 @@ def validate(data):
             value=str(a[key]).strip()
             if not value or len(value)>100: raise ValueError('Пустой или слишком длинный '+key)
             result['appearance'][key]=value
-    for key,lo,hi in [('scale',.75,1.5),('radius',0,24)]:
+    for key,lo,hi in [('scale',.75,1.5),('radius',0,24),('centerGap',0,200)]:
         if key in a:
             value=float(a[key])
             if not lo<=value<=hi:raise ValueError('Недопустимый '+key)

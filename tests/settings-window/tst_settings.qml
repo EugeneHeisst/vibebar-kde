@@ -68,6 +68,8 @@ Item {
    tryCompare(fontSelector.popup,"opened",false);
    compare(popup.draft.appearance.font,selectedFont);
    compare(field("settings-font-preview").font.family,selectedFont);
+   const gap=field("settings-center-gap");
+   gap.value=28;gap.valueModified();compare(popup.draft.appearance.centerGap,28);
    field("settings-accent").text="#812348";field("settings-accent").textEdited();
    compare(popup.draft.appearance.accent,"#812348");
    popup.page=1;wait(100);field("settings-player-name").text="VLC";field("settings-player-match").text="vlc";
@@ -82,6 +84,7 @@ Item {
    compare(popup.draft.aiProviders[2].command,"python3 -i");
    const save=field("settings-save");mouseClick(save,save.width/2,save.height/2);compare(ctl.saved.players.length,1);compare(ctl.saved.aiProviders.length,3);compare(ctl.saved.appearance.accent,"#812348");
    compare(ctl.saved.appearance.font,selectedFont);
+   compare(ctl.saved.appearance.centerGap,28);
    tryCompare(popup,"visible",false);
    popup.open();tryCompare(popup,"visible",true);compare(popup.draft.players[0].label,"VLC");
    compare(field("settings-font").currentText,selectedFont);

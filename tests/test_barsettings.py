@@ -19,6 +19,22 @@ class SettingsTests(unittest.TestCase):
     def test_defaults_keep_spotify_only(self):
         c=barsettings.load();self.assertEqual([p['match'] for p in c['players']],['spotify'])
         self.assertFalse(self.path.exists())
+    def test_clock_gap_defaults_and_persists_without_losing_preferences(self):
+        c=barsettings.load();self.assertEqual(c['appearance']['centerGap'],12)
+        c['appearance']['centerGap']=28
+        saved=barsettings.save(c);self.assertEqual(barsettings.load(),saved)
+        self.assertEqual(saved['appearance']['centerGap'],28)
+        c['appearance']['centerGap']=0
+        self.assertEqual(barsettings.save(c)['appearance']['centerGap'],0)
+        del c['appearance']['centerGap']
+        self.assertEqual(barsettings.validate(c)['appearance']['centerGap'],12)
+    def test_invalid_clock_gap_keeps_previous_file(self):
+        c=barsettings.save(barsettings.load());before=self.path.read_bytes()
+        for bad in [-1,201,float('inf'),float('nan'),'invalid']:
+            with self.subTest(value=bad):
+                c['appearance']['centerGap']=bad
+                with self.assertRaises(ValueError):barsettings.save(c)
+                self.assertEqual(self.path.read_bytes(),before)
     def test_add_remove_disable_and_reload(self):
         c=barsettings.load();c['players'].append(dict(id='vlc',label='VLC',match='vlc',command='vlc',enabled=True))
         c['players'][0]['enabled']=False;c['aiProviders']=[dict(key='local',label='Local AI',command='python3 -i',enabled=True)]

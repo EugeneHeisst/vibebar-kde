@@ -13,7 +13,7 @@ cp -a package tests "$tmpdir/"
 cp -a "$module/." "$tmpdir/package/contents/nativeqml/QMLTermWidget/"
 cp -a package/contents/nativeqml/QMLTermWidget/. "$tmpdir/package/contents/nativeqml/QMLTermWidget/"
 # Separate invocations keep test suites independent.
-for suite in command-callbacks icon-fonts settings-window timer-popup; do
+for suite in command-callbacks icon-fonts settings-window timer-popup bar-layout ai-popup; do
  env -u WAYLAND_DISPLAY QT_QPA_PLATFORM=xcb QT_QUICK_BACKEND=software QT_QUICK_CONTROLS_STYLE=org.kde.desktop \
- xvfb-run -a /usr/lib/qt6/bin/qmltestrunner -input "$tmpdir/tests/$suite"
+ xvfb-run -a -s '-screen 0 1280x720x24' /usr/lib/qt6/bin/qmltestrunner -input "$tmpdir/tests/$suite"
 done

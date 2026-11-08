@@ -515,10 +515,13 @@ PlasmoidItem {
         color: pal.barBg
 
         // ------------------------------------------------------------ left
-        Row {
+        SideGroup {
+            objectName: "bar-left-modules"
             anchors.left: parent.left
             anchors.leftMargin: 6
             anchors.verticalCenter: parent.verticalCenter
+            width: Math.max(0, centerPill.x - 6 - (root.preferences.appearance.centerGap ?? 12))
+            height: parent.height
             spacing: 6
 
             // workspaces ("pills" face)
@@ -599,6 +602,7 @@ PlasmoidItem {
         // clock + weather share one pill: clear while closed, accent-filled while the calendar is open
         Rectangle {
             id: centerPill
+            objectName: "bar-clock"
             readonly property bool lit: root.shown("calendar")
             readonly property color fgMain: lit ? pal.base : pal.mauve
             readonly property color fgText: lit ? pal.base : pal.text
@@ -663,10 +667,14 @@ PlasmoidItem {
         }
 
         // ----------------------------------------------------------- right
-        Row {
+        SideGroup {
+            objectName: "bar-right-modules"
             anchors.right: parent.right
             anchors.rightMargin: 6
             anchors.verticalCenter: parent.verticalCenter
+            width: Math.max(0, parent.width - 6 - centerPill.x - centerPill.width - (root.preferences.appearance.centerGap ?? 12))
+            height: parent.height
+            alignRight: true
             spacing: 6
 
             Rectangle {

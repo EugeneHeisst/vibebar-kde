@@ -172,6 +172,13 @@ Window {
                         }
                         Label { text:"Размер текста" }
                         Controls.SpinBox { objectName:"settings-scale"; from:75; to:150; stepSize:5; value:Math.round((pop.draft.appearance.scale||1)*100); onValueModified:pop.edit("appearance","scale",value/100) }
+                        Label { text:"Отступ от часов · px" }
+                        Controls.SpinBox { objectName:"settings-center-gap"; from:0; to:200; stepSize:2; value:pop.draft.appearance.centerGap ?? 12; onValueModified:pop.edit("appearance","centerGap",value) }
+                        Label {
+                            Layout.columnSpan: 2; Layout.fillWidth: true
+                            text:"Расстояние между часами и боковыми модулями. Если места мало, боковые модули уменьшаются автоматически."
+                            color:pop.th.subtext0
+                        }
                         Label { text:"Скругление" }
                         Controls.SpinBox { objectName:"settings-radius"; from:0; to:24; value:pop.draft.appearance.radius||0; onValueModified:pop.edit("appearance","radius",value) }
                         Label { text:"Фон · #RRGGBB" }

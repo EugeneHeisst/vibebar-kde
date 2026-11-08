@@ -32,7 +32,7 @@ The extension uses the current Spotify session inside Spotify; no login tokens a
 
 Open the **system monitor at the right end → gear button**.
 
-- **Appearance:** choose from the fonts installed on this computer, with a live sample; text size, corner radius, background/accent colours, clock format and module visibility. Font names in the dropdown are rendered in their own typeface.
+- **Appearance:** choose from the fonts installed on this computer, with a live sample; text size, corner radius, background/accent colours, clock format and module visibility. Font names in the dropdown are rendered in their own typeface. **Отступ от часов · px** (`appearance.centerGap`, default `12`, range `0–200`) reserves a gap on both sides of the centered clock. Side modules automatically shrink to fit their available space, including while the tray expands.
 - **Music:** add/remove or enable/disable MPRIS players. Presets include Spotify, VLC, Elisa and Volna. A custom player needs its MPRIS desktop identifier and optionally a launch command. Only enabled players appear in the music module. Spotify is the sole default player.
 - **AI CLI:** add/remove or enable/disable Codex, Claude, OpenCode, Gemini CLI or a custom executable with arguments. Commands run as the local user inside a persistent tmux terminal. They do not run just because they are added. Authentication remains with each CLI. Quota reporting is provided for Codex/Claude; other CLIs have no inferred cloud quota.
 
